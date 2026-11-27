@@ -1,0 +1,3 @@
+import {readFile} from 'node:fs/promises';
+const file=process.argv[2];if(!file){console.error('Usage: node scripts/publish-narrative.mjs /path/to/record.json');process.exit(2)}
+const token=(await readFile(new URL('../.env.narrative-owner',import.meta.url),'utf8')).trim();const payload=JSON.parse(await readFile(file,'utf8'));const r=await fetch('https://macro-liquidity-dashboard.vercel.app/api/narrative',{method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${token}`},body:JSON.stringify(payload),signal:AbortSignal.timeout(30000)});const body=await r.json();if(!r.ok){console.error('保存失败：',body.error||r.status);process.exit(1)}console.log(`已保存 ${body.record.date}，快照时间 ${body.record.snapshot.capturedAt}`);

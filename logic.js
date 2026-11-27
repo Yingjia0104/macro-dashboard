@@ -1,0 +1,2 @@
+export function delta(value,base,isRate=false){if(!Number.isFinite(value)||!Number.isFinite(base))return NaN;if(isRate)return (value-base)*100;return base!==0?(value/base-1)*100:NaN}
+export function metalChange(points,days){if(points.length<2)return NaN;const end=Date.parse(points.at(-1)[0]),target=end-days*864e5;if(!Number.isFinite(end))return NaN;const old=points.filter(x=>Date.parse(x[0])<=target).at(-1);return old&&target-Date.parse(old[0])<=6*3600e3?delta(points.at(-1)[1],old[1],false):NaN}

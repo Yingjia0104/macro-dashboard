@@ -1,0 +1,10 @@
+.env*
+.vercel
+.git
+node_modules
+tests
+data
+server.py
+Start-Mac.command
+README.txt
+enhance.js
