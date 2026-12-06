@@ -1,5 +1,5 @@
 import {delta,metalChange} from './logic.js';
-import {spark} from './charts.js';
+import {spark} from './charts.js?v=20261207a';
 import {consensus,published} from './consensus.js';
 import {alignedRatio,sessionReturn} from './lib/hourly-bars.js';
 const $=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
